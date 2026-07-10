@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --hp-gold: #c8a96e;
+    --hp-gold-dim: #8a6e3e;
+    --hp-gold-bright: #e4c07a;
+  }
+
+  html {
+    background-color: #080808;
+    color: #f8f8f8;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  html.lenis, html.lenis-scrolling {
+    scroll-behavior: auto !important;
+  }
+
+  html.lenis-stopped {
+    overflow: hidden !important;
+  }
+
+
+  body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+    background-color: #080808;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  /* Custom selection styles for premium branding */
+  ::selection {
+    background-color: var(--hp-gold);
+    color: #000000;
+  }
+
+  /* Prevent text rendering issues during WebGL operations */
+  canvas {
+    pointer-events: none; /* Let clicks pass through to interactive DOM components by default */
+  }
+
+  /* Hide default scrollbars while keeping scroll functionality */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@layer components {
+  /* Cinematic title reveal effect classes */
+  .reveal-line {
+    overflow: hidden;
+    display: block;
+  }
+
+  .reveal-word {
+    display: inline-block;
+    transform: translateY(110%);
+    transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .reveal-line:hover .reveal-word {
+    transform: translateY(0);
+  }
+
+  /* Elegant minimal UI button */
+  .btn-minimal {
+    @apply relative overflow-hidden px-6 py-3 font-mono text-label-md uppercase border border-hp-white/10 rounded-full transition-all duration-600 ease-expo-out bg-hp-charcoal/20 backdrop-blur-md hover:border-hp-gold text-hp-white hover:text-hp-gold;
+  }
+
+  /* Subtle noise overlay overlaying the whole site */
+  .noise-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* Custom custom cursor visual classes */
+  .custom-cursor {
+    width: 8px;
+    height: 8px;
+    background-color: var(--hp-gold);
+    border-radius: 50%;
+    position: fixed;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 10000;
+    mix-blend-mode: difference;
+    transition: width 0.3s, height 0.3s, background-color 0.3s;
+  }
+
+  .custom-cursor-ring {
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(200, 169, 110, 0.3);
+    border-radius: 50%;
+    position: fixed;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 9999;
+    transition: width 0.3s, height 0.3s, border-color 0.3s, background-color 0.3s;
+  }
+
+  /* Spotlight hover glow effect */
+  .hover-glow {
+    position: relative;
+  }
+
+  .hover-glow::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      circle 200px at var(--x, 50%) var(--y, 50%),
+      rgba(200, 169, 110, 0.1),
+      transparent 80%
+    );
+    opacity: 0;
+    transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .hover-glow:hover::after {
+    opacity: 1;
+  }
+}
+
